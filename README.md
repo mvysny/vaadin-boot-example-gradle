@@ -9,7 +9,7 @@ Uses [Vaadin Boot](https://github.com/mvysny/vaadin-boot). Requires Java 21+.
 
 Both the development and production modes are supported. Also, the project
 demoes packaging itself into a zip file containing
-a list of jars and a runner script. See "Packaging for production" below
+a list of jars and a runner script. See [Vaadin Boot: Packaging Your Apps](https://github.com/mvysny/vaadin-boot#packaging-your-apps)
 for more details.
 
 > Looking for **Vaadin 14 Gradle** version? Please see [vaadin14-boot-example-gradle](https://github.com/mvysny/vaadin14-boot-example-gradle)
