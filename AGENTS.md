@@ -30,7 +30,8 @@ Every fact lives in exactly one of these; the others link to it.
 
 - `com.vaadin.starter.skeleton` — the entry point `Main`, the app shell, the `@Route` views.
 - `com.vaadin.starter.skeleton.services` — the `Services` locator and the services it hands out.
-- `src/main/resources/webapp/` — static files served from the context root: `styles.css`, the PWA icon, the `ROOT` marker.
+- `src/main/resources/webapp/` — static files served from the context root: `styles.css`, the `ROOT` marker.
+- `src/main/resources/META-INF/resources/icons/icon.png` — the PWA icon, outside `webapp/` because the production build looks for it on the classpath only (Vaadin Boot README, "PWA icon").
 - `src/main/frontend/` — `index.html`, the page Vite bootstraps; `generated/` is Vaadin's build output, gitignored.
 - `src/test/java` — Karibu tests, mirroring the main packages.
 - `.devcontainer/` — the Dev Container the README's "DevContainer" section opens in JetBrains Gateway.
