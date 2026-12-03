@@ -12,6 +12,13 @@ repositories {
     mavenCentral()
 }
 
+// A Heroku buildpack, v-herd.app's included, runs `./gradlew stage`: production keyed on that task's
+// name keeps `./gradlew run` a development build, and `-Pvaadin.productionMode` still wins for any
+// task. Above `dependencies`, which reads it to leave out vaadin-dev.
+vaadin {
+    productionMode = gradle.startParameter.taskNames.contains("stage")
+}
+
 dependencies {
     // Vaadin
     implementation(libs.vaadin.core)
@@ -49,6 +56,15 @@ tasks.withType<Test> {
 
 application {
     mainClass = "com.vaadin.starter.skeleton.Main"
+}
+
+// What a Heroku buildpack runs; the Procfile starts what it installs. The group is load-bearing:
+// Heroku's Cloud Native Gradle buildpack finds the task through `./gradlew tasks`, which lists
+// grouped tasks only.
+tasks.register("stage") {
+    group = "build"
+    description = "Installs the app built for production, for a Heroku buildpack"
+    dependsOn(tasks.installDist)
 }
 
 // The doc-layer checks (AGENTS.md, "Design docs"). They need a git checkout and the git binary,

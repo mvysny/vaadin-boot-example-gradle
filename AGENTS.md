@@ -35,6 +35,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `src/main/frontend/` — `index.html`, the page Vite bootstraps; `generated/` is Vaadin's build output, gitignored.
 - `src/test/java` — Karibu tests, mirroring the main packages.
 - `.devcontainer/` — the Dev Container the README's "DevContainer" section opens in JetBrains Gateway.
+- `Procfile`, `system.properties`, the `stage` task — what a Heroku buildpack reads, v-herd.app's included ([Shepherd's guide](https://mvysny.github.io/shepherd-traefik/user/prepare-your-repo.html)); `settings.gradle.kts` names the project, so the Procfile's path holds in any folder.
 
 ## Conventions
 
@@ -54,7 +55,8 @@ Every fact lives in exactly one of these; the others link to it.
 ./gradlew test --tests com.vaadin.starter.skeleton.MainViewTest.testGreeting   # one test
 ./gradlew clean build -Pvaadin.productionMode   # production build, no vaadin-dev: build/distributions/vaadin-boot-example-gradle.zip, a runner script plus all jars
 unzip build/distributions/vaadin-boot-example-gradle.zip && vaadin-boot-example-gradle/bin/vaadin-boot-example-gradle   # run the production build
-docker build -t test/vaadin-boot-example-gradle:latest .   # multi-stage: the builder stage runs the production build (there the zip is app.zip)
+./gradlew stage                              # what a Heroku buildpack runs: production, installed into build/install/vaadin-boot-example-gradle, which the Procfile starts
+docker build -t test/vaadin-boot-example-gradle:latest .   # multi-stage: the builder stage runs the production build
 docker run --rm -ti -p8080:8080 test/vaadin-boot-example-gradle
 design/verify_design_tripwires.sh            # the doc-layer checks alone
 ```
