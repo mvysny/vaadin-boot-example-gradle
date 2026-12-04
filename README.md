@@ -18,7 +18,7 @@ for more details.
 
 > Looking for **Vaadin 23 Gradle** version? Please see the [v23 branch](../../tree/v23).
 
-See the live demo at [v-herd.eu/vaadin-boot-example-gradle/](https://v-herd.eu/vaadin-boot-example-gradle/)
+See the live demo at [vaadin-boot-example-gradle.v-herd.app](https://vaadin-boot-example-gradle.v-herd.app/)
 
 # Documentation
 
